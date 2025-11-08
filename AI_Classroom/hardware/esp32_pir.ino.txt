@@ -1,0 +1,36 @@
+// esp32_pir.ino
+// Simple PIR -> Relay controller (Arduino IDE)
+const int PIR_PIN = 14;      // input from PIR
+const int RELAY_PIN = 16;    // relay control (LOW/HIGH depending on module)
+const unsigned long TIMEOUT_MS = 5UL * 60UL * 1000UL; // 5 minutes
+
+unsigned long lastMotion = 0;
+bool occupied = false;
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(PIR_PIN, INPUT);
+  pinMode(RELAY_PIN, OUTPUT);
+  digitalWrite(RELAY_PIN, LOW); // set OFF depending on your relay
+  Serial.println("PIR-based power saving started");
+}
+
+void loop() {
+  int val = digitalRead(PIR_PIN);
+  if (val == HIGH) {
+    lastMotion = millis();
+    if (!occupied) {
+      occupied = true;
+      digitalWrite(RELAY_PIN, HIGH); // turn on (check your relay polarity)
+      Serial.println("Motion detected -> turning ON");
+    }
+  } else {
+    // no motion detected in this sample
+    if (occupied && (millis() - lastMotion) > TIMEOUT_MS) {
+      occupied = false;
+      digitalWrite(RELAY_PIN, LOW); // turn off
+      Serial.println("Timeout expired -> turning OFF");
+    }
+  }
+  delay(200);
+}

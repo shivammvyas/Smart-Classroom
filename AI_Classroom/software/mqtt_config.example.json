@@ -1,0 +1,12 @@
+{
+  "camera_source": 0,
+  "min_contour_area": 2000,
+  "empty_timeout_seconds": 60,
+  "mqtt": {
+    "broker": "192.168.1.100",
+    "port": 1883,
+    "topic": "smartclassroom/room101/occupancy",
+    "username": "",
+    "password": ""
+  }
+}
